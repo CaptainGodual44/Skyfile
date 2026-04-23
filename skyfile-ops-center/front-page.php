@@ -20,29 +20,6 @@ get_header();
                 <span class="status status-ok">All core systems nominal</span>
             </section>
 
-            <section class="grid" aria-label="Operational metrics">
-                <article class="card">
-                    <div class="metric-label">Active Flights</div>
-                    <p class="metric" data-metric="flights">42</p>
-                    <span class="status status-ok">On schedule</span>
-                </article>
-                <article class="card">
-                    <div class="metric-label">Dispatch Queue</div>
-                    <p class="metric" data-metric="dispatch">9</p>
-                    <span class="status status-warning">Monitor</span>
-                </article>
-                <article class="card">
-                    <div class="metric-label">Fleet Ready</div>
-                    <p class="metric" data-metric="fleet">96%</p>
-                    <span class="status status-ok">High readiness</span>
-                </article>
-                <article class="card">
-                    <div class="metric-label">Service Alerts</div>
-                    <p class="metric" data-metric="alerts">1</p>
-                    <span class="status status-alert">Action required</span>
-                </article>
-            </section>
-
             <section class="grid" style="margin-top:1rem;">
                 <article class="card">
                     <h2>Latest Ops Notices</h2>
@@ -90,8 +67,15 @@ get_header();
                 <?php
                 $download_shortcode = trim((string) get_theme_mod('skyfile_ops_download_shortcode', '[wpfd_category]'));
                 ?>
-                <?php if ($download_shortcode && has_shortcode($download_shortcode, 'wpfd_category')) : ?>
-                    <?php echo do_shortcode($download_shortcode); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                <?php if ($download_shortcode && strpos($download_shortcode, '[') === 0) : ?>
+                    <?php
+                    $downloads_markup = do_shortcode($download_shortcode);
+                    ?>
+                    <?php if ($downloads_markup && $downloads_markup !== $download_shortcode) : ?>
+                        <?php echo $downloads_markup; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+                    <?php else : ?>
+                        <p>WP File Download shortcode was found but no files rendered. Verify the shortcode and category permissions.</p>
+                    <?php endif; ?>
                 <?php else : ?>
                     <p>Add a valid WP File Download shortcode in <strong>Appearance → Customize → Ops Integrations</strong>.</p>
                 <?php endif; ?>

@@ -91,14 +91,14 @@ function skyfile_ops_center_customize_register($wp_customize)
 
     $wp_customize->add_setting('skyfile_ops_download_shortcode', [
         'default' => '[wpfd_category]',
-        'sanitize_callback' => 'sanitize_text_field',
+        'sanitize_callback' => 'sanitize_textarea_field',
     ]);
 
     $wp_customize->add_control('skyfile_ops_download_shortcode', [
         'label' => __('WP File Download Shortcode', 'skyfile-ops-center'),
         'description' => __('Paste a WP File Download shortcode to display ops manuals/SOP files on the dashboard.', 'skyfile-ops-center'),
         'section' => 'skyfile_ops_integrations',
-        'type' => 'text',
+        'type' => 'textarea',
     ]);
 }
 add_action('customize_register', 'skyfile_ops_center_customize_register');
